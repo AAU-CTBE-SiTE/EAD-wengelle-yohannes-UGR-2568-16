@@ -1,5 +1,7 @@
+
 package com.site.payment_service.service;
 
+import com.site.payment_service.client.OrderClient;
 import com.site.payment_service.model.Payment;
 import com.site.payment_service.repository.PaymentRepository;
 import org.springframework.http.HttpStatus;
@@ -12,12 +14,22 @@ import java.util.List;
 public class PaymentService {
 
     private final PaymentRepository paymentRepository;
+    private final OrderClient orderClient;
 
-    public PaymentService(PaymentRepository paymentRepository) {
+    public PaymentService(
+            PaymentRepository paymentRepository,
+            OrderClient orderClient) {
+
         this.paymentRepository = paymentRepository;
+        this.orderClient = orderClient;
     }
 
     public Payment createPayment(Payment payment) {
+
+        // Check whether the order exists
+        orderClient.checkOrderExists(payment.getOrderId());
+
+        // Save payment only if the order exists
         return paymentRepository.save(payment);
     }
 
@@ -28,7 +40,9 @@ public class PaymentService {
     public Payment getPaymentById(Long id) {
         return paymentRepository.findById(id)
                 .orElseThrow(() ->
-                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment not found"));
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Payment not found"));
     }
 
     public Payment updatePayment(Long id, Payment updatedPayment) {
