@@ -1,6 +1,4 @@
-# \# Microservices 
-
-# 
+# \# Microservices Project
 
 # 
 
@@ -54,31 +52,31 @@
 
 # 
 
-# Examples:
+# \### Direct Access
 
 # 
 
-# \- Customers: `/api/customers`
+# \- Customers: `http://localhost:8080/api/customers`
 
-# \- Orders: `/api/orders`
+# \- Orders: `http://localhost:8081/api/orders`
 
-# \- Payments: `/api/payments`
+# \- Payments: `http://localhost:8082/api/payments`
 
-# \- AI Questions: `/api/ai/ask`
-
-# 
-
-# Through the API Gateway:
+# \- AI Questions: `http://localhost:8084/api/ai/ask`
 
 # 
 
-# \- `/customer-service/api/customers`
+# \### Through the API Gateway
 
-# \- `/order-service/api/orders`
+# 
 
-# \- `/payment-service/api/payments`
+# \- Customers: `http://localhost:8083/customer-service/api/customers`
 
-# \- `/ai-service/api/ai/ask`
+# \- Orders: `http://localhost:8083/order-service/api/orders`
+
+# \- Payments: `http://localhost:8083/payment-service/api/payments`
+
+# \- AI Questions: `http://localhost:8083/ai-service/api/ai/ask`
 
 # 
 
@@ -90,9 +88,10 @@
 
 # 
 
+
 # \## Testing
 
 # 
 
-# Postman was used to test the APIs, service communication, payment creation, API Gateway routing, and AI question-answering functionality.
+# Postman was used to test the APIs, service communication, payment creation, API Gateway routing, Eureka service registration, centralized configuration, and AI question-answering functionality.
 
