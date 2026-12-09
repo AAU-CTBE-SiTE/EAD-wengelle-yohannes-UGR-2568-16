@@ -14,10 +14,9 @@
 | Eureka Server    | 8761 | Handles service discovery and registration.              |
 | Config Server    | 8888 | Provides centralized configuration.                      |
  
-## Architecture
- 
-```Config Server (8888) ◄── https://github.com/WengelleY/microservices-config.git(microservices-config)
-```
+## config server repo
+
+Config Server (8888) ◄── [microservices-config](https://github.com/WengelleY/microservices-config)
  
 ## Service Communication
  
