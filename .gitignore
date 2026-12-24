@@ -1,0 +1,11 @@
+target/
+build/
+.gradle/
+*.class
+.idea/
+*.iml
+.vscode/
+.env
+application-local.properties
+application-local.yml
+*.log
